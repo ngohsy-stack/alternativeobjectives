@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economics Review Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-teal: rgb(47, 130, 117); /* Pantone 335 */
+            --brand-teal-light: rgba(47, 130, 117, 0.1);
+            --brand-black: rgb(35, 31, 32); 
+            --brand-white: rgb(255, 255, 255); 
+            --gray-bg: #f6f7f9;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            font-weight: 400;
+            background-color: var(--brand-white);
+            color: var(--brand-black);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 80px;
+        }
+
+        .header {
+            width: 100%;
+            padding: 20px 0;
+            border-bottom: 1px solid #d6d8da;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .dot { width: 12px; height: 12px; border-radius: 50%; background-color: var(--brand-teal); }
+
+        .container { max-width: 900px; width: 95%; }
+
+        .card {
+            border: 2px solid var(--brand-teal);
+            border-radius: 12px;
+            padding: 40px;
+            background: var(--brand-white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .instruction {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: var(--brand-black);
+        }
+
+        .callout {
+            background-color: var(--gray-bg);
+            border-left: 6px solid var(--brand-teal);
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+
+        .callout p {
+            margin: 0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: var(--brand-white);
+            border: 1px solid var(--brand-teal);
+            padding: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            text-align: left;
+            transition: all 0.2s ease;
+            color: var(--brand-black);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: var(--brand-teal-light);
+        }
+
+        .option-btn.correct {
+            background-color: #e6f4ea;
+            border-color: #2e7d32;
+            color: #2e7d32;
+            font-weight: 700;
+        }
+
+        .option-btn.wrong {
+            background-color: #fce8e6;
+            border-color: #d32f2f;
+            color: #d32f2f;
+        }
+
+        .footer-nav {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .next-btn {
+            background-color: var(--brand-teal);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            visibility: hidden;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .progress-text {
+            font-size: 0.95rem;
+            color: #777;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header"><div class="dot"></div></div>
+
+<div class="container">
+    <div class="card" id="quiz-container">
+        <div id="quiz-content">
+            <!-- Content will be injected by JavaScript -->
+        </div>
+        
+        <div class="footer-nav">
+            <div class="progress-text" id="progress">Question 1 of 3</div>
+            <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next question</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        {
+            text: "Firms may face the principal–agent problem, which can lead to ________ rather than profit maximisation. In many firms, ownership is in the hands of shareholders while control of operations is delegated to managers, creating a separation between principals and agents. As a result, the objectives of shareholders (principals), who seek profit maximisation, may differ from those of directors and managers (agents). The income of sales managers and commission-based employees often depends largely on the firm’s ________, hence, they may prioritise ________ instead of profit maximization. ________ occurs at the level of output where marginal revenue (MR) equals zero, meaning the firm may produce closer to this output level and set a price (Pr) lower than the profit-maximising price (Pm).",
+            options: ["Profit maximization", "Revenue maximization", "Profit satisficing", "Market share dominance"],
+            correct: 1
+        },
+        {
+            text: "With the objective of ________, a firm applies the marginalist approach, whereby it compares the marginal revenue (MR) gained from producing the last unit of output with the marginal cost (MC) incurred in producing it. At Q2, if the marginal revenue of the last unit exceeds its marginal cost (MR > MC), the additional unit adds more to revenue than to cost, meaning profit can be increased by expanding production. Conversely, at Q1, if marginal revenue is less than marginal cost (MR < MC), the additional unit adds more to cost than to revenue, so the firm can raise profit by reducing output. Therefore, to ________, a firm will increase production when MR > MC and decrease production when MR < MC. ________ occurs at the output level Qm, where MR = MC, and the firm will then charge the highest price consumers are willing and able to pay at Pm, as indicated by the average revenue (AR) or demand (DD) curve.",
+            options: ["Profit maximization", "Revenue maximization", "Profit satisficing", "Market share dominance"],
+            correct: 0
+        },
+        {
+            text: "________ occurs when firms aim for minimum acceptable levels of revenue and profit rather than attempting to maximise profit. The cost of obtaining sufficient information to make fully profit-maximising decisions can be very high, and striving for the optimal solution may require unnecessary time, energy, and resources. In reality, firms often lack accurate information about these MC and MR. While explicit costs are relatively easy to estimate, implicit costs are difficult to measure because they require evaluating forgone alternatives. Similarly, marginal revenue is hard to estimate due to uncertainty about consumers’ willingness and ability to pay, so firms typically base pricing decisions on estimated demand rather than precise knowledge of actual demand. Furthermore, due to the principal–agent problem, managers may pursue a target or ________ instead of the maximum possible profit. Managers may prefer to enjoy non-monetary benefits such as shorter operating hours and lower stress, and therefore aim for normal profit, pricing at P = AC and producing at Pac and Qac.",
+            options: ["Profit maximization", "Revenue maximization", "Profit satisficing", "Market share dominance"],
+            correct: 2
+        }
+    ];
+
+    let currentIndex = 0;
+    let hasAnswered = false;
+
+    function loadQuestion() {
+        hasAnswered = false;
+        const q = quizData[currentIndex];
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.style.visibility = 'hidden';
+        
+        document.getElementById('progress').innerText = `Question ${currentIndex + 1} of ${quizData.length}`;
+        
+        const content = document.getElementById('quiz-content');
+        content.innerHTML = `
+            <div class="instruction">Identify the concept described in the paragraph below.</div>
+            <div class="callout">
+                <p>${q.text}</p>
+            </div>
+            <div class="options-grid">
+                ${q.options.map((opt, i) => `
+                    <button class="option-btn" onclick="checkAnswer(${i}, this)">
+                        ${i + 1}. ${opt}
+                    </button>
+                `).join('')}
+            </div>
+        `;
+    }
+
+    function checkAnswer(index, btn) {
+        if (hasAnswered) return;
+        hasAnswered = true;
+
+        const correct = quizData[currentIndex].correct;
+        const allButtons = document.querySelectorAll('.option-btn');
+
+        allButtons.forEach((b, i) => {
+            b.disabled = true;
+            if (i === correct) {
+                b.classList.add('correct');
+            }
+        });
+
+        if (index !== correct) {
+            btn.classList.add('wrong');
+        }
+
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.style.visibility = 'visible';
+        if (currentIndex === quizData.length - 1) {
+            nextBtn.innerText = "Finish review";
+        }
+    }
+
+    function nextQuestion() {
+        if (currentIndex < quizData.length - 1) {
+            currentIndex++;
+            loadQuestion();
+        } else {
+            showSummary();
+        }
+    }
+
+    function showSummary() {
+        document.getElementById('quiz-container').innerHTML = `
+            <div style="text-align: center; padding: 60px 0;">
+                <h3 style="color: var(--brand-teal); font-size: 2rem; font-weight: 700; margin: 0;">Quiz Complete</h3>
+            </div>
+        `;
+        // Hide footer navigation as well for the "nothing else" look
+        document.querySelector('.footer-nav').style.display = 'none';
+    }
+
+    // Initial load
+    loadQuestion();
+</script>
+
+</body>
+</html>
